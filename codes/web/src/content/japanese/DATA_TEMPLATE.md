@@ -85,7 +85,10 @@ src/content/japanese/textbook/level-N/unit-MM.json
 ```
 
 Excel 第 1 行是表头，列顺序固定：**日语 | 读音 | 声调 | 词性 | 中文意思**
-（这个格式由上游的 `codes/build_vocab_excel.py` 从 OCR 结果生成）
+
+> 这个格式由上游的 **日语单词表 OCR** 项目生成（2026-09-22 已拆出去独立维护）：
+> `D:\WorkSpace\projects\Python\OCR`。那边负责「课本照片 → Excel」，
+> 本项目只负责「Excel → 词库」。两个项目之间的交接文件就是上面的 `docs/vocabulary_files/`。
 
 ```bash
 python codes/import_textbook_excel.py 1 --dry-run   # 先校验，不写文件
@@ -230,8 +233,9 @@ src/content/japanese/exercise/
 
 ### 3.4 数据量
 
-- 目前项目使用 `import.meta.glob` 在构建时加载全部数据
-- N1.json 约 9,185 条，构建时 chunk 较大是正常现象
+- 词库合计约 5 MB 原始（gzip 588 KB），N1.json 一级就 9,185 条
+- **所以词条是懒加载的**：构建时只打进一份 1.7 KB 的清单，进哪级才拉哪级。详见 `AGENTS.md` 3.4 节的「词库懒加载」
+- ⚠️ **增删词条后要重新生成清单**（`npm run dev` / `build` 会自动跑 `scripts/gen-vocab-index.mjs`）。脚本会断言 ID 连续无缺号，改 ID 或中间删词条会直接构建失败
 
 ---
 

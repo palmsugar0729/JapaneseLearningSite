@@ -93,13 +93,31 @@ JapaneseLearning/
 
 - ⚠️ **两套词库的维度不同，不要混着统计。** `N5~N1` 是 JLPT 的维度，教科书按「LEVEL + 课」组织；教科书单词的 `level` 字段虽然填了 `N5`（难度参考），但**不能拿它去做 JLPT 级别统计**。级别进度卡片和统计页详情表都已拆成两组。
 - 教科书条目额外字段：`source: "textbook"` / `textbook: "LEVEL 1"`（展示名）/ `textbookLevel: 1`（筛选用）/ `unit: 1`
-- **加一本新教材**：`level-2/` `level-3/` `level-4/` **目录已建好**（放 `.gitkeep` 占位）。把词表放进 `docs/vocabulary_files/LEVEL N/`，跑 `python codes/import_textbook_excel.py N` 即可。前端 LEVEL 按钮、进度分组、单元列表全部由 `getTextbookLevels()` 自动生成，**无需改代码**
+- **加一本新教材**：把词表放进 `docs/vocabulary_files/LEVEL N/`，跑 `python codes/import_textbook_excel.py N` 即可（现有 level-1~4）。前端 LEVEL 按钮、进度分组、单元列表全部由 `getTextbookLevels()` 自动生成，**无需改代码**
 - **教科书 JSON 不要手写**，用 `codes/import_textbook_excel.py` 从 Excel 导入（格式见 `DATA_TEMPLATE.md` 1.5 节）。手写容易漏字段、词性忘了剥方括号
 - ⚠️ **教科书没有单元标题数据**。早先代码里硬编码过 16 条课次标题，核对后发现只有前 6 课与本课生词吻合、第 7~16 课零重合，判定为凭空生成，已删除。**不要再往代码里塞标题**，要用只能从书上抄
 - ⚠️ **改教科书单词 ID 或内容会让旧学习进度错位**。进度按 `word_id` 存（服务端 `srs_progress` 表 / 前端 localStorage），ID 复用但词换了 = 「已学过」标记跑到别的词上。v2.6.1 换代时是用 `server/src/db.ts` 里的一次性迁移 + `meta` 表标记清的，见该文件注释
 - 练习 ID 格式：`ex-{序号}`
 - 词性写法：不带方括号（`名`、`名・他動3`）—— 来源 Excel 带 `[]`，入库时要剥掉，与 JLPT 词库保持一致
 - 日文特殊字符注意全角/半角区分
+
+#### 词库懒加载（v2.6.3 起）
+
+**词条不进首屏 chunk，进哪级拉哪级。** 两套词库合计 5 MB 原始 / 588 KB gzip（光 `N1.json` 就 1.98 MB，比整个教科书还大），全打进首屏的话一个 N5 水平的学生要先下完 N1 的 9185 个词。
+
+分两层：
+
+| 层 | 位置 | 获取方式 |
+|---|---|---|
+| **清单** | `codes/web/src/content/japanese/vocabulary-index.json` | 同步 import，1.7 KB |
+| **词条** | `words/*.json`、`textbook/level-N/unit-NN.json` | `import.meta.glob` 非 eager，动态 `import()` |
+
+- **清单是构建期生成的，且不进仓库**。生成脚本 `codes/web/scripts/gen-vocab-index.mjs`，挂在 `package.json` 的 `predev` / `prebuild` 上，`npm run dev` / `build` 自动重跑。`.gitignore` 掉了它，这样它不可能和实际词库对不上
+- **清单只存「条数」不存 ID 列表**（1.7 KB vs 20,774 个字符串）。前提是**两套词库的 ID 都连续无缺号**，所以条数足以推出全部 ID，进而查 `progressMap` 算进度，一个词条都不用读进内存
+- ⚠️ **但补零宽度存了，也必须存**（清单里是 `{count, pad}`）。宽度是每个文件的历史遗留：N4 有 1229 条却是 3 位宽（`n4-001`…`n4-1229`），N2 有 4386 条反而是 4 位（`n2-0001`）。**只存 count 会静默生成错 ID、把所有人的学习进度错位**
+- ⚠️ **改词库 ID 或删词条后必须重新生成清单**（跑一次 `npm run dev` 即可）。`gen-vocab-index.mjs` 里有断言逐条核对「按 `{count,pad}` 推出来的 ID」和文件里真实的 ID，对不上就直接报错退出，不会让错 ID 悄悄流到线上
+- **前端怎么用**：仪表盘/统计这些只要数字的地方走**清单 + ID**（`getJlptIds()` / `getTextbookIds()` / `getAllStudyIds()`，配 `useSRS` 的 `getStatusCounts` / `getStatsFromIds`），一个词条都不加载；要渲染 `word/reading/meaning` 的地方（复习卡片、浏览列表）才 `await loadJlptLevel()` / `loadTextbookUnit()` / `loadTextbookLevel()`
+- ⚠️ **`Word.level` 和 `source: 'jlpt'` 是从 glob 的 key 路径合成的**，数据里没有这两个字段（见 [memory/word-data-level-field.md](memory/word-data-level-field.md)）。`extractLevelFromPath()` 丢了，级别筛选会**静默返回空**而不是报错
 
 ### 3.5 SRS 算法
 - 实现在 `codes/web/src/composables/useSRS.ts`（小程序端同构一份于 `codes/miniprogram/src/composables/useSRS.ts`）
@@ -242,7 +260,10 @@ npm run dev          # → http://localhost:3001
 ## 6. 注意事项
 
 - `storage.ts` 使用 `japanese-learning:` 前缀，迁移时按需修改
-- 单词数据文件很大（N1.json 约 9,185 条），构建时会全部打包，chunk 较大是正常现象
+- ⚠️ **`docs/vocabulary_files/` 下的 xlsx 只要用 Excel 打开过就会显示为已改动**，实际单元格内容一个都没变（纯格式/内部结构差异，`git diff` 只显示 `Bin N -> M bytes`）。这类抖动**不要提交**，提交前 `git checkout -- "docs/vocabulary_files/LEVEL N"` 还原即可。判断依据：用 openpyxl 逐单元格比对两边的值，不一致才是真改动
+- **词库是懒加载的**（v2.6.3 起）。数据不再全部打进首屏 chunk，而是进哪级拉哪级 ——
+  详见 3.4 节的「词库懒加载」。`Vocabulary.vue` 的图表 chunk 约 650 KB 是 echarts 本身，
+  与词库无关
 - PRD.md 包含完整的版本历史和变更记录
 - ⚠️ **内容审核未实现**：用户名可自定义但无违禁词过滤，`contentFilter` 是空实现。这是已知合规缺口，见 PRD「待完成 · 长期」
 - 迭代待办文档命名规范：`docs/YYYY-MM-DD-todo-list.md`，需求原文放 `docs/needs.md`
