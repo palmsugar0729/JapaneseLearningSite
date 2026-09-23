@@ -14,3 +14,7 @@ assets/reference/
 .env.*
 *.pem
 *.key
+
+# 词库清单：由 codes/web/scripts/gen-vocab-index.mjs 从词库数据生成，
+# npm run dev / build 会自动重跑。不进仓库是为了杜绝它与实际词库对不上。
+codes/web/src/content/japanese/vocabulary-index.json

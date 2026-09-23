@@ -78,10 +78,12 @@
         <button
           v-if="todayTotal > 0"
           class="btn-primary task-btn"
+          :disabled="loadingWords"
           @click="startReview"
         >
-          📝 开始{{ studySource === 'textbook' && selectedUnit > 0 ? ' 第' + selectedUnit + '课 ' : selectedLevel === 'all' ? '' : ' ' + selectedLevel + ' ' }}学习 ({{ todayTotal }})
+          {{ loadingWords ? '加载中…' : `📝 开始${studySource === 'textbook' && selectedUnit > 0 ? ' 第' + selectedUnit + '课 ' : selectedLevel === 'all' ? '' : ' ' + selectedLevel + ' '}学习 (${todayTotal})` }}
         </button>
+        <p v-if="loadError" class="load-error">词条加载失败，请检查网络后重试</p>
       </div>
 
       <!-- 词库来源选择 -->
@@ -91,7 +93,7 @@
           <button
             class="source-btn"
             :class="{ active: studySource === 'textbook' }"
-            @click="studySource = 'textbook'; selectedUnit = 1"
+            @click="studySource = 'textbook'; selectedUnit = 1; selectedLevel = 'all'"
           >
             📖 教科书
           </button>
@@ -324,7 +326,14 @@
         </div>
       </div>
 
-      <div v-if="filteredWords.length === 0" class="empty-tip">
+      <!-- 词条是按级别按需拉的，拉到哪级先显示哪级，所以这里要区分「还在拉」和「真没有」 -->
+      <div v-if="loadingWords" class="empty-tip">
+        词条加载中…（已显示 {{ filteredWords.length }} 条）
+      </div>
+      <div v-else-if="loadError" class="empty-tip load-error">
+        词条加载失败，请检查网络后重试
+      </div>
+      <div v-else-if="filteredWords.length === 0" class="empty-tip">
         没有符合条件的单词
       </div>
     </div>
@@ -428,22 +437,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, onMounted } from 'vue'
+import { ref, computed, watch } from 'vue'
 import type { Word, WordWithStatus, LearningStats, LevelProgress, JLPTLevel, WordSource } from '../types/japanese'
 import {
-  getAllWords,
   getAllLevels,
-  getTextbookWords,
-  getTextbookLevels,
+  getAllStudyIds,
+  getJlptIds,
+  getTextbookIds,
   getTextbookLevelName,
+  getTextbookLevels,
+  getTextbookUnitIds,
   getTextbookUnits,
-  getAllStudyWords,
+  loadJlptLevel,
+  loadTextbookLevel,
+  loadTextbookUnit,
 } from '../api/vocabulary'
 import { shuffleArray } from '../utils/shuffle'
 import {
+  countTodayQueue,
   getTodayQueue,
-  getStats,
-  getLevelProgress,
+  getStatsFromIds,
+  getLevelProgressFromIds,
+  getStatusCounts,
   getWordStatus,
   submitReview,
   getTodayNewCount,
@@ -465,7 +480,15 @@ type ViewMode = 'dashboard' | 'review' | 'browse' | 'stats'
 type ReviewLevel = 'all' | JLPTLevel
 
 const mode = ref<ViewMode>('dashboard')
+/**
+ * 当前作用域已加载的词条。
+ *
+ * ⚠️ 语义是「当前作用域」，不是「全库」—— 词条按级别懒加载，仪表盘一个词都不加载，
+ * 只有复习和浏览会把需要的级别拉进来。
+ */
 const allWords = ref<Word[]>([])
+const loadingWords = ref(false)
+const loadError = ref(false)
 const reviewQueue = ref<Word[]>([])
 const currentIndex = ref(0)
 const showBack = ref(false)
@@ -497,78 +520,84 @@ const statusText = {
 }
 
 // ========== 计算属性 ==========
+//
+// 仪表盘的统计全部由**词库清单**（几百字节，同步可读）推出来 —— 不加载任何词条。
+// 进度按 word_id 存，而 ID 能从清单里的条数推出来，所以「会多少词」不需要词条本身。
+
+/** 所有 JLPT 级别的 word_id */
+function allJlptIds(): string[] {
+  return levels.flatMap((lv) => getJlptIds(lv))
+}
 
 const stats = computed<LearningStats>(() => {
-  return getStats(allWords.value)
+  return getStatsFromIds(getAllStudyIds())
 })
 
 // 两套词库分开统计：N5~N1 是 JLPT 的级别维度，教科书按 LEVEL/课组织、没有这个
 // 维度，混在一起会把 N5 分母撑大（920 条教科书词全被算进 N5），进度条严重失真。
 const levelProgress = computed<LevelProgress[]>(() => {
-  return getLevelProgress(getAllWords())
+  const idsByLevel = {} as Record<JLPTLevel, string[]>
+  for (const lv of levels) idsByLevel[lv] = getJlptIds(lv)
+  return getLevelProgressFromIds(idsByLevel)
 })
 
 /** 教科书各级别进度，每个 LEVEL 一行 */
 const textbookProgress = computed(() =>
   textbookLevels.map((level) => {
-    const words = getTextbookWords(level)
-    let mastered = 0
-    let learning = 0
-    let fresh = 0
-    for (const w of words) {
-      const status = getWordStatus(w.id)
-      if (status === 'mastered') mastered++
-      else if (status === 'learning') learning++
-      else fresh++
+    const counts = getStatusCounts(getTextbookIds(level))
+    return {
+      level,
+      total: counts.total,
+      mastered: counts.mastered,
+      learning: counts.learning,
+      new: counts.new,
     }
-    return { level, total: words.length, mastered, learning, new: fresh }
   })
 )
 
-/** 当前激活的词库（根据 source 切换；教科书按选中的 LEVEL 收窄） */
-const activeWordPool = computed(() => {
-  if (studySource.value === 'jlpt') return getAllWords()
-  if (studySource.value === 'textbook') return getTextbookWords(studyLevel.value)
-  return getAllStudyWords()
-})
-
 const levelOptions = computed(() => {
-  const pool = studySource.value === 'textbook' ? getTextbookWords(studyLevel.value) : getAllWords()
-  const options: { value: ReviewLevel; label: string; count: number; totalWords: number }[] = [
-    {
-      value: 'all',
-      label: '全部',
-      count: getTodayQueue(pool, 10, undefined).reviews.length + getTodayQueue(pool, 10, undefined).newWords.length,
-      totalWords: pool.length,
-    },
-  ]
+  // 只有 JLPT / 全部两种来源会渲染这一栏（教科书模式改用 unitOptions）
+  const options: { value: ReviewLevel; label: string; count: number; totalWords: number }[] = []
+  const jlptIds = allJlptIds()
+  const allQueue = countTodayQueue(jlptIds)
+  options.push({
+    value: 'all',
+    label: '全部',
+    count: allQueue.reviews + allQueue.newWords,
+    totalWords: jlptIds.length,
+  })
+
   for (const lv of levels) {
-    const queue = getTodayQueue(pool, 10, lv)
+    const ids = getJlptIds(lv)
+    const queue = countTodayQueue(ids)
     options.push({
       value: lv,
       label: lv,
-      count: queue.reviews.length + queue.newWords.length,
-      totalWords: pool.filter((w) => w.level === lv).length,
+      count: queue.reviews + queue.newWords,
+      totalWords: ids.length,
     })
   }
   return options
 })
 
 const unitOptions = computed(() => {
-  const levelWords = getTextbookWords(studyLevel.value)
-  const units = getTextbookUnits(studyLevel.value)
+  const level = studyLevel.value
+  const units = getTextbookUnits(level)
   if (units.length === 0) return []
-  const allLearned = levelWords.filter((w) => getWordStatus(w.id) !== 'new').length
+
+  const levelIds = getTextbookIds(level)
+  const allLearned = levelIds.filter((id) => getWordStatus(id) !== 'new').length
+
   return [
-    { value: 0, label: '全部单元', learned: allLearned, total: levelWords.length },
+    { value: 0, label: '全部单元', learned: allLearned, total: levelIds.length },
     ...units.map((unit) => {
-      const unitWords = levelWords.filter((w) => w.unit === unit)
-      const learned = unitWords.filter((w) => getWordStatus(w.id) !== 'new').length
+      const unitIds = getTextbookUnitIds(level, unit)
+      const learned = unitIds.filter((id) => getWordStatus(id) !== 'new').length
       return {
         value: unit,
         label: `第${unit}课`,
         learned,
-        total: unitWords.length,
+        total: unitIds.length,
       }
     }),
   ]
@@ -591,17 +620,20 @@ const browseUnitOptions = computed(() => {
   return options
 })
 
-const todayQueue = computed(() => {
-  const pool = activeWordPool.value
-  if (studySource.value === 'textbook' && selectedUnit.value > 0) {
-    const unitPool = pool.filter((w) => w.unit === selectedUnit.value)
-    return getTodayQueue(unitPool, 10, undefined)
+/** 今日任务条数 —— 只数 ID，不加载词条 */
+const todayQueueCounts = computed(() => {
+  if (studySource.value === 'textbook') {
+    const ids =
+      selectedUnit.value > 0
+        ? getTextbookUnitIds(studyLevel.value, selectedUnit.value)
+        : getTextbookIds(studyLevel.value)
+    return countTodayQueue(ids)
   }
-  return getTodayQueue(pool, 10, selectedLevel.value === 'all' ? undefined : selectedLevel.value)
+  return countTodayQueue(selectedLevel.value === 'all' ? allJlptIds() : getJlptIds(selectedLevel.value))
 })
 
-const todayReviewsCount = computed(() => todayQueue.value.reviews.length)
-const todayNewCount = computed(() => todayQueue.value.newWords.length)
+const todayReviewsCount = computed(() => todayQueueCounts.value.reviews)
+const todayNewCount = computed(() => todayQueueCounts.value.newWords)
 const todayTotal = computed(() => todayReviewsCount.value + todayNewCount.value)
 
 const currentWord = computed(() => {
@@ -676,6 +708,65 @@ const filteredWords = computed(() => {
 const dailyActivity = computed(() => getCombinedDailyActivity(84))
 const accuracyTrend = computed(() => getAccuracyTrend(30))
 
+// ========== 浏览模式的按需加载 ==========
+
+/**
+ * 当前筛选需要哪些「词条包」。一项 = 一次按需拉取。
+ *
+ * 只有确切的级别/单元才会被拉进来 —— 这就是懒加载的全部：选 N5 就只下 N5，
+ * 而不是先把 16k 个词全下完再在前端筛。
+ */
+function browseScopeLoaders(): (() => Promise<Word[]>)[] {
+  const loaders: (() => Promise<Word[]>)[] = []
+
+  if (browseSource.value !== 'textbook') {
+    if (browseLevel.value === 'all') {
+      for (const lv of levels) loaders.push(() => loadJlptLevel(lv))
+    } else {
+      loaders.push(() => loadJlptLevel(browseLevel.value as JLPTLevel))
+    }
+  }
+
+  if (browseSource.value !== 'jlpt') {
+    const level = browseTextbookLevel.value
+    if (level > 0) {
+      loaders.push(() => loadTextbookLevel(level))
+    } else {
+      for (const lv of textbookLevels) loaders.push(() => loadTextbookLevel(lv))
+    }
+  }
+
+  return loaders
+}
+
+// 作用域切换时丢弃上一批的结果，避免慢的那批回来把新作用域覆盖掉
+let _browseToken = 0
+
+/** 按当前筛选加载词条，逐个追加 —— 拉到一个级别就先渲染一个 */
+async function loadBrowseWords(): Promise<void> {
+  const token = ++_browseToken
+  const loaders = browseScopeLoaders()
+
+  loadError.value = false
+  loadingWords.value = loaders.length > 0
+  allWords.value = []
+
+  for (const load of loaders) {
+    try {
+      const words = await load()
+      if (token !== _browseToken) return
+      allWords.value = [...allWords.value, ...words]
+    } catch (e) {
+      if (token !== _browseToken) return
+      console.error('[vocabulary] 加载词条失败:', e)
+      loadError.value = true
+      break
+    }
+  }
+
+  if (token === _browseToken) loadingWords.value = false
+}
+
 // ========== 监听 ==========
 
 // 换 LEVEL 后原先选的单元可能已不存在，重置回「全部单元」
@@ -691,6 +782,15 @@ watch(browseSource, (src) => {
   }
 })
 
+// 进浏览页、或改了来源/级别，就按新作用域拉词条
+watch(
+  [mode, browseSource, browseTextbookLevel, browseLevel],
+  () => {
+    if (mode.value === 'browse') loadBrowseWords()
+  },
+  { immediate: true }
+)
+
 // ========== 方法 ==========
 
 /** 切换教科书 LEVEL；同步把单元重置到该级别的第 1 课 */
@@ -699,8 +799,44 @@ function selectStudyLevel(level: number) {
   selectedUnit.value = 1
 }
 
-function startReview() {
-  let pool = activeWordPool.value
+/** 按当前选择加载复习用的词条（进复习模式才拉，仪表盘不碰） */
+async function loadReviewPool(): Promise<Word[]> {
+  if (studySource.value === 'textbook') {
+    // 选到具体某一课时只拉那一课 —— 不必为了第 1 课把整本 16 课都下下来
+    if (selectedUnit.value > 0) {
+      return loadTextbookUnit(studyLevel.value, selectedUnit.value)
+    }
+    return loadTextbookLevel(studyLevel.value)
+  }
+  if (studySource.value === 'jlpt') {
+    if (selectedLevel.value === 'all') {
+      const perLevel = await Promise.all(levels.map((lv) => loadJlptLevel(lv)))
+      return perLevel.flat()
+    }
+    return loadJlptLevel(selectedLevel.value)
+  }
+  const [jlpt, textbook] = await Promise.all([
+    Promise.all(levels.map((lv) => loadJlptLevel(lv))),
+    Promise.all(textbookLevels.map((lv) => loadTextbookLevel(lv))),
+  ])
+  return [...jlpt.flat(), ...textbook.flat()]
+}
+
+async function startReview() {
+  loadError.value = false
+  loadingWords.value = true
+
+  let pool: Word[]
+  try {
+    pool = await loadReviewPool()
+  } catch (e) {
+    console.error('[vocabulary] 加载复习词条失败:', e)
+    loadError.value = true
+    loadingWords.value = false
+    return
+  }
+  loadingWords.value = false
+
   let level: JLPTLevel | undefined = selectedLevel.value === 'all' ? undefined : selectedLevel.value
 
   // 教科书模式：按 unit 筛选
@@ -731,10 +867,9 @@ function handleReview(quality: ReviewQuality) {
 }
 
 // ========== 生命周期 ==========
-
-onMounted(() => {
-  allWords.value = getAllStudyWords()
-})
+//
+// 这里故意什么都不做 —— 仪表盘的统计全来自词库清单，一个词条都不用加载。
+// 词条在进复习/浏览模式时按作用域拉。
 </script>
 
 <style scoped lang="scss">
@@ -1385,6 +1520,13 @@ $shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   text-align: center;
   padding: 40px;
   opacity: 0.5;
+}
+
+.load-error {
+  color: #c0392b;
+  opacity: 1;
+  font-size: 13px;
+  padding: 12px;
 }
 
 // ========== 统计页 ==========

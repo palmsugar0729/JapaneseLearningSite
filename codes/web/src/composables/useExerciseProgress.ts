@@ -17,15 +17,45 @@ const STORAGE_KEY_HISTORY = 'exercise-history'
 const wrongSet = ref<Set<string>>(new Set())
 const history = ref<ExerciseSession[]>([])
 let _initialized = false
+/**
+ * 本次会话是否成功从服务端读到过数据。
+ * 只有 true 才允许全量推送 —— 否则一个加载失败后的空集合就能洗掉服务端。
+ */
+let _serverLoaded = false
+/** 「跳过同步」只在本次会话提醒一次，别刷屏 */
+let _warnedSkippedPush = false
 
-// ========== 存储操作（双模式） ==========
+// ========== 存储操作（双写：localStorage 是本地镜像，服务端是额外的） ==========
 
+/**
+ * 保存练习数据。
+ *
+ * ⚠️ 与 useSRS 同一个坑，改法也一样：**两处都写，不是二选一**。旧写法有 token 就
+ * 只推服务端，登录用户的本地镜像从此冻住；服务端一旦拉取不到，退回过期快照后
+ * 下一次 saveAll() 就会拿它全量替换服务端。
+ */
 async function saveAll(): Promise<void> {
-  if (getToken()) {
+  // 先落本地：无论有没有 token、服务端能不能连上，本机都要留住
+  storage.set(STORAGE_KEY_WRONG, Array.from(wrongSet.value))
+  storage.set(STORAGE_KEY_HISTORY, history.value)
+
+  if (!getToken()) return
+
+  if (!_serverLoaded) {
+    // 没读到服务端数据时推送是全量替换语义，会洗掉服务端。宁可这次不推。
+    // 只在第一次提醒，否则断网期间每次答题都往控制台刷一条
+    if (!_warnedSkippedPush) {
+      _warnedSkippedPush = true
+      console.warn('[useExerciseProgress] 未能从服务端加载数据，本次会话暂不同步（数据已存本地）')
+    }
+    return
+  }
+
+  try {
     await api.put('/progress/exercise', { wrong: Array.from(wrongSet.value), history: history.value })
-  } else {
-    storage.set(STORAGE_KEY_WRONG, Array.from(wrongSet.value))
-    storage.set(STORAGE_KEY_HISTORY, history.value)
+  } catch (e) {
+    // 推不上去不能让调用方崩：数据已经在 localStorage 里
+    console.warn('[useExerciseProgress] Failed to save to server, kept locally:', e)
   }
 }
 
@@ -36,6 +66,9 @@ async function saveAll(): Promise<void> {
  *
  * ⚠️ 与 useSRS 同一个坑：匿名用户只有 localStorage 这一个来源，不读回来的话
  * 下一次 saveAll() 会把错题本和练习历史一起冲掉。登录/注册成功后同理不要再调。
+ *
+ * 这里**不做合并**（useSRS 那边做了）。错题本是个集合，「答对即移出」，本地和服务端
+ * 取并集会把已经答对、服务端已删掉的题又复活成错题。所以加载成功时以服务端为准。
  */
 export async function initExercise(): Promise<void> {
   if (_initialized) return
@@ -48,7 +81,17 @@ export async function initExercise(): Promise<void> {
       const data = await api.get<{ wrong: string[]; history: ExerciseSession[] }>('/progress/exercise')
       wrongSet.value = new Set(data.wrong || [])
       history.value = data.history || []
+      // 这次加载成功了，从这里开始 saveAll() 才允许推服务端
+      _serverLoaded = true
+
+      // ⚠️ 与 useSRS 同理：读到服务端就立刻刷新本地镜像。下面不会自动调 saveAll()，
+      // 不写这一笔的话本机那份会一直是旧的，下次断网退回 local 时看到过期数据。
+      // 这里只写本地，不额外发请求（推送是用户下一次答题时的事）。
+      storage.set(STORAGE_KEY_WRONG, Array.from(wrongSet.value))
+      storage.set(STORAGE_KEY_HISTORY, history.value)
     } catch (e) {
+      // 拿不到就留着本地垫底数据，别让用户看到空白。
+      // _serverLoaded 保持 false —— 这时推送会洗掉服务端。
       console.warn('[useExerciseProgress] Failed to load from server, using local storage:', e)
     }
   }
@@ -59,6 +102,8 @@ export async function initExercise(): Promise<void> {
 /** 重置初始化状态（登出时调用） */
 export function resetExerciseInit(): void {
   _initialized = false
+  _serverLoaded = false
+  _warnedSkippedPush = false
   wrongSet.value = new Set()
   history.value = []
 }
@@ -134,10 +179,18 @@ export function getWrongCount(): number {
 export async function resetAllExerciseProgress(): Promise<void> {
   wrongSet.value.clear()
   history.value = []
+
+  // 本地无条件清 —— 有 token 时也得清，否则下次 initExercise 读到服务端的旧数据前，
+  // 本地镜像里还留着已被重置的内容（与 useSRS.resetAllProgress 同理）
+  storage.remove(STORAGE_KEY_WRONG)
+  storage.remove(STORAGE_KEY_HISTORY)
+
+  // 清空是用户的明确意图，不受 _serverLoaded 闸门约束
   if (getToken()) {
-    await api.put('/progress/exercise', { wrong: [], history: [] })
-  } else {
-    storage.remove(STORAGE_KEY_WRONG)
-    storage.remove(STORAGE_KEY_HISTORY)
+    try {
+      await api.put('/progress/exercise', { wrong: [], history: [] })
+    } catch (e) {
+      console.warn('[useExerciseProgress] 重置未能同步到服务端:', e)
+    }
   }
 }

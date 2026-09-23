@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "gen:index": "node scripts/gen-vocab-index.mjs",
+    "predev": "npm run gen:index",
     "dev": "vite",
+    "prebuild": "npm run gen:index",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview"
   },
