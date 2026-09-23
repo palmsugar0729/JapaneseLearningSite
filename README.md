@@ -80,6 +80,7 @@ JapaneseLearning/
 │   └── scripts/         # 运维脚本：backup-db.mjs（数据库备份，线上 cron 每天跑）
 ├── codes/               # 前端
 │   ├── web/             # Web 版 (Vue 3 + Vite SPA)
+│   │   ├── scripts/         # 构建期脚本：gen-vocab-index.mjs（生成词库清单，predev/prebuild 自动跑）
 │   │   ├── public/          # 静态直出资源（icon.png、beian.png）
 │   │   └── src/
 │   │       ├── views/       # 页面组件（含 Privacy、Contact 公开页）
