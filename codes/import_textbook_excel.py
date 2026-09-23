@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """把整理好的教科书单词表 Excel 导成应用词库 JSON。
 
-上游是 `build_vocab_excel.py`（OCR 词表 → Excel），人工在 Excel 里校对增删之后，
-用本脚本导入前端词库。两者衔接的文件就是 `docs/vocabulary_files/LEVEL N/UNIT M.xlsx`。
+上游是独立的 OCR 项目 `D:\WorkSpace\projects\Python\OCR`（课本照片 → Excel），
+人工在 Excel 里校对增删之后，用本脚本导入前端词库。
+两个项目衔接的文件就是 `docs/vocabulary_files/LEVEL N/UNIT M.xlsx`。
 
 Excel 格式（第 1 行表头，列顺序固定）：
     日语 | 读音 | 声调 | 词性 | 中文意思
