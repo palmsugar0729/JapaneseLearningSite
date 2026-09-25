@@ -139,6 +139,24 @@ JapaneseLearning/
 
 > 后端校验改严会**同时影响小程序注册**（走同一 `/api/auth/register` 接口）。
 
+### 3.6.1 账号删除与改名配额（v2.6.4）
+
+**改名限频**：滚动 **30 天**内最多 **3** 次，记账表 `username_changes`。
+
+- 配额常量（`USERNAME_CHANGE_LIMIT` / `USERNAME_CHANGE_WINDOW_DAYS`）**只在 `server/src/validation.ts` 一处**，⚠️ **不要镜像到前端** —— 镜像机制（3.6）是为「提交前即时格式校验、省一次网络往返」，而配额是每次改名都会变的服务端状态，前端硬编码会静默漂移。前端只用被拒时服务端返回的文案与 `nextAvailableAt`
+- 检查顺序：格式 400 → 违禁词 400 → 占用 409 → **同名早返回（不记账、不消耗配额）** → 配额 429 → 写
+- ⚠️ **`username_changes.changed_at` 只能由 SQLite 生成**（`DEFAULT (datetime('now'))`）。绝不要从 JS 传 `new Date().toISOString()`：第 11 位是 `'T'`(0x54) 而 SQLite 的是 `' '`(0x20)，**同一天的任何 ISO 值都大于任何 SQLite 值**，配额会静默算错且完全不报错。同理禁用 `datetime('now','localtime')`
+- ⚠️ 「可再改日期」用 `ORDER BY changed_at DESC LIMIT 1 OFFSET (LIMIT-1)`，**不要**用「窗口内最早一次 + 30 天」—— 后者依赖「限额常量永不变」，调低上限会把日期报晚
+- 返回给前端的是 **ISO UTC**，中文日期由前端 `toLocaleDateString('zh-CN')` 本地化（服务端拼日期会用服务器时区，中国用户傍晚前后差一天）
+
+**注销账号**：`POST /api/auth/delete-account`，真删。
+
+- ⚠️ **不依赖 `ON DELETE CASCADE`**：`CREATE TABLE IF NOT EXISTS` 对已存在的表是 **no-op**，线上库是历史产物 —— 若某张表当年没有外键，单条 `DELETE FROM users` 会**静默留下孤儿行**。实现是事务内**显式逐表 DELETE**，CASCADE 只当第二道保险
+- ⚠️ **新增以 `user_id` 关联 users 的子表必须带 `ON DELETE CASCADE`**，并同步 `routes/auth.ts` 里那份 `CHILD_TABLES` 清单
+- ⚠️ **`authMiddleware` 会查用户是否还在**，查不到返回 **410 Gone**（区别于 401「token 无效/过期」）。这是必需的：否则注销后旧 JWT 在 7 天内仍是「有效会话」，且 `PUT /username` 的记账 INSERT 会因外键失败变 500
+- ⚠️ **前端注销后的收尾顺序不能改**：`setToken(null)` → `resetAllProgress()` / `resetAllExerciseProgress()` → `resetSRSInit()` / `resetExerciseInit()`。那两个 reset 函数内部都是 `if (getToken()) await api.put(...)`，**token 必须先清**，否则会拿已删账号的 token 推空载荷；本地镜像也必须清，否则新注册的号会被 `initSRS` 的合并逻辑补推进旧进度
+- 微信账号（`password_hash` 为空串）**不支持自助注销**，提示联系邮箱。「输入用户名确认」是摩擦不是认证 —— 用户名在用户中心明文显示
+
 ### 3.7 页脚与备案约定
 
 - **两个备案号都必须展示**：工信部 ICP「沪ICP备2026043380号-1」→ `beian.miit.gov.cn`；公安联网备案「沪公网安备31011302009700号」→ `beian.mps.gov.cn`。公安备案按官方惯例配「图标 + 文案」链接，图标在 `codes/web/public/beian.png`。
@@ -267,4 +285,8 @@ npm run dev          # → http://localhost:3001
 - PRD.md 包含完整的版本历史和变更记录
 - ⚠️ **内容审核未实现**：用户名可自定义但无违禁词过滤，`contentFilter` 是空实现。这是已知合规缺口，见 PRD「待完成 · 长期」
 - 迭代待办文档命名规范：`docs/YYYY-MM-DD-todo-list.md`，需求原文放 `docs/needs.md`
-- 用户中心改用户名后**必须重签 token**，否则前端导航栏用户名不同步
+- 用户中心改用户名后**必须重签 token**，否则前端导航栏用户名不同步；且改名有频率限制，见 3.6.1
+- ⚠️ **注销账号是真删**（v2.6.4 起）。动 `authMiddleware` / `db.ts` 的 schema / 前端登录态清理前，先读 3.6.1 —— 那里有三处写错会静默出问题的地方：`ON DELETE CASCADE` 在已有表上不生效、`changed_at` 不能由 JS 生成、前端注销后清 token 与清本地镜像的顺序
+- ⚠️ **加新页面时别忘了页面级鉴权**。带 `requiresAuth` 的现有路由：`/word`、`/exercise`、`/user`、`/user/delete`；`/privacy`、`/contact`、`/` 必须保持公开（备案要求）
+- ⚠️ **`.eye`（密码小眼睛）的居中不能用 `transform`** —— `styles/global.scss` 有全局 `button:active { transform: scale(0.8) }`，会覆盖掉 `translateY(-50%)` 导致按下瞬间跳位
+- ⚠️ **测试脚本不要放进仓库**。浏览器验收用 `playwright-core` + `channel: 'chrome'`，脚本跑在系统临时目录；后端接口验证同理
