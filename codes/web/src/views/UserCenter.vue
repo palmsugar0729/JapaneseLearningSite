@@ -56,17 +56,17 @@
         <form @submit.prevent="handleUpdatePassword">
           <div class="form-group">
             <label>当前密码</label>
-            <input v-model="oldPassword" type="password" autocomplete="current-password" />
+            <PasswordInput v-model="oldPassword" autocomplete="current-password" />
           </div>
           <div class="form-group">
             <label>新密码</label>
-            <input v-model="newPassword" type="password" autocomplete="new-password" />
+            <PasswordInput v-model="newPassword" autocomplete="new-password" />
             <p class="hint">{{ PASSWORD_HINT }}</p>
             <p v-if="newPassword && passwordError" class="field-error">{{ passwordError }}</p>
           </div>
           <div class="form-group">
             <label>确认新密码</label>
-            <input v-model="confirmPassword" type="password" autocomplete="new-password" />
+            <PasswordInput v-model="confirmPassword" autocomplete="new-password" />
             <p v-if="confirmError" class="field-error">{{ confirmError }}</p>
           </div>
 
@@ -76,6 +76,15 @@
             {{ passwordLoading ? '保存中...' : '保存密码' }}
           </button>
         </form>
+      </div>
+
+      <!-- 危险操作 -->
+      <div class="card">
+        <h2 class="card-title">危险操作</h2>
+        <p class="hint danger-hint">
+          注销账号会永久删除你的全部学习数据，且无法恢复。请谨慎操作。
+        </p>
+        <router-link to="/user/delete" class="btn-danger danger-link">注销账户</router-link>
       </div>
 
       <!-- 退出登录 -->
@@ -98,6 +107,7 @@ import {
 } from '../utils/validation'
 import { initSRS, resetSRSInit } from '../composables/useSRS'
 import { initExercise, resetExerciseInit } from '../composables/useExerciseProgress'
+import PasswordInput from '../components/PasswordInput.vue'
 
 const router = useRouter()
 
@@ -134,7 +144,12 @@ async function handleUpdateUsername() {
     newUsername.value = ''
   } catch (e: any) {
     usernameMsgType.value = 'err'
-    usernameMsg.value = e.message || '修改失败'
+    // 被改名限频拦下时（429），服务端会给一个 ISO UTC 时刻。在这里本地化 ——
+    // 服务端拼中文日期会用服务器时区，中国用户傍晚前后会看到差一天。
+    // 配额只在被拒时告知，页面上不常显剩余次数。
+    const nextAt = e.body?.nextAvailableAt
+    const dateText = nextAt ? `，可再改日期：${new Date(nextAt).toLocaleDateString('zh-CN')}` : ''
+    usernameMsg.value = (e.message || '修改失败') + dateText
   } finally {
     usernameLoading.value = false
   }
@@ -377,5 +392,18 @@ $bg-glass: rgba(255, 255, 255, 0.75);
   &:hover {
     background: rgba(255, 107, 107, 0.08);
   }
+}
+
+// .btn-danger 是给 <button> 写的，套在 router-link（<a>）上要补回链接的默认表现
+.danger-link {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+.danger-hint {
+  margin-bottom: 16px;
+  margin-top: 0;
 }
 </style>

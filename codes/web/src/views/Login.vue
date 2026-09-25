@@ -11,7 +11,11 @@
         </div>
         <div class="form-group">
           <label>密码</label>
-          <input v-model="password" type="password" placeholder="请输入密码" autocomplete="current-password" />
+          <PasswordInput
+            v-model="password"
+            placeholder="请输入密码"
+            autocomplete="current-password"
+          />
         </div>
 
         <div v-if="error" class="error-msg">{{ error }}</div>
@@ -32,6 +36,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { api, setToken, setUser, type UserInfo } from '../api/client'
+import PasswordInput from '../components/PasswordInput.vue'
 
 const router = useRouter()
 const username = ref('')

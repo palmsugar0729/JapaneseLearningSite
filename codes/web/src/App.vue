@@ -14,7 +14,6 @@
             <button class="nav-btn" @click="handleLogout">退出</button>
           </template>
           <template v-else>
-            <router-link to="/user" class="nav-btn">用户中心</router-link>
             <router-link to="/login" class="nav-btn">登录</router-link>
             <router-link to="/register" class="nav-btn nav-btn-primary">注册</router-link>
           </template>

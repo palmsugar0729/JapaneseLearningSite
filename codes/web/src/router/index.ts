@@ -31,6 +31,12 @@ const routes = [
     component: () => import('../views/UserCenter.vue'),
     meta: { requiresAuth: true },
   },
+  {
+    // 注销走独立页面：整页放警告，视觉上更「重」，降低误点概率
+    path: '/user/delete',
+    component: () => import('../views/DeleteAccount.vue'),
+    meta: { requiresAuth: true },
+  },
   // 公开页面：备案要求可访问，无需登录
   {
     path: '/privacy',

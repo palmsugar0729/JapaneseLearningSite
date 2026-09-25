@@ -7,17 +7,20 @@
       <form @submit.prevent="handleRegister">
         <div class="form-group">
           <label>用户名</label>
-          <input v-model="username" type="text" :placeholder="USERNAME_HINT" autocomplete="username" />
+          <input v-model="username" type="text" placeholder="请输入用户名" autocomplete="username" />
+          <!-- 说明放在框下方：写进 placeholder 会被输入框截断，灰字还容易被当成已填好的值 -->
+          <p class="hint">{{ USERNAME_HINT }}</p>
           <p v-if="username && usernameError" class="field-error">{{ usernameError }}</p>
         </div>
         <div class="form-group">
           <label>密码</label>
-          <input v-model="password" type="password" :placeholder="PASSWORD_HINT" autocomplete="new-password" />
+          <PasswordInput v-model="password" placeholder="请输入密码" autocomplete="new-password" />
+          <p class="hint">{{ PASSWORD_HINT }}</p>
           <p v-if="password && passwordError" class="field-error">{{ passwordError }}</p>
         </div>
         <div class="form-group">
           <label>确认密码</label>
-          <input v-model="confirmPassword" type="password" placeholder="再输入一次密码" autocomplete="new-password" />
+          <PasswordInput v-model="confirmPassword" placeholder="再输入一次密码" autocomplete="new-password" />
           <p v-if="confirmError" class="field-error">{{ confirmError }}</p>
         </div>
 
@@ -46,6 +49,7 @@ import {
   USERNAME_HINT,
   PASSWORD_HINT,
 } from '../utils/validation'
+import PasswordInput from '../components/PasswordInput.vue'
 
 const router = useRouter()
 const username = ref('')
@@ -175,6 +179,13 @@ $primary-dark: color.adjust($primary, $lightness: -10%);
   font-size: 13px;
   margin-bottom: 14px;
   text-align: center;
+}
+
+.hint {
+  font-size: 12px;
+  opacity: 0.45;
+  margin-top: 6px;
+  line-height: 1.4;
 }
 
 .field-error {

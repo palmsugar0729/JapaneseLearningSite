@@ -56,6 +56,12 @@ export function setUser(user: UserInfo | null): void {
   }
 }
 
+/** 请求失败时抛出的错误，带上状态码与完整响应体 */
+export interface ApiError extends Error {
+  status: number
+  body: Record<string, any>
+}
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' }
   const token = _token.value
@@ -70,8 +76,22 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   })
 
   if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: res.statusText }))
-    throw new Error(err.error || `HTTP ${res.status}`)
+    const data = await res.json().catch(() => ({ error: res.statusText }))
+
+    // 401 = token 无效/过期；410 = token 签名有效但账号已被注销。
+    // 两种都清掉本地凭证，否则页面会一直显示「已登录」而每个请求都失败。
+    // （410 时本机进度镜像由调用方的注销流程负责清，见 DeleteAccount.vue）
+    if (res.status === 401 || res.status === 410) {
+      setToken(null)
+      setUser(null)
+    }
+
+    // 保留完整 body 与 status：调用方可能需要 error 之外的字段
+    // （如改名被拒时的 nextAvailableAt）。现有的 `e.message` 用法不受影响。
+    const err = new Error(data.error || `HTTP ${res.status}`) as ApiError
+    err.status = res.status
+    err.body = data
+    throw err
   }
 
   return res.json()
