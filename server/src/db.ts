@@ -12,6 +12,9 @@ db.pragma('journal_mode = WAL')
 db.pragma('foreign_keys = ON')
 
 // ========== Schema ==========
+//
+// ⚠️ 约定：新增以 user_id 关联 users 的子表，**必须**带上 `ON DELETE CASCADE`。
+//    注销账号（POST /api/auth/delete-account）会删 users 行，子表靠它一起清掉。
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
@@ -60,6 +63,22 @@ db.exec(`
     type TEXT,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
   );
+
+  CREATE TABLE IF NOT EXISTS username_changes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    old_username TEXT NOT NULL,
+    new_username TEXT NOT NULL,
+    -- ⚠️ changed_at 只允许由 SQLite 生成（UTC 'YYYY-MM-DD HH:MM:SS'）。
+    --    绝不要从 JS 传 ISO 字符串（new Date().toISOString()）：第 11 位是 'T'(0x54)
+    --    而 SQLite 的是 ' '(0x20)，于是同一天的任何 ISO 值都大于任何 SQLite 值 ——
+    --    配额会静默算错且完全不报错。同理禁用 datetime('now','localtime')。
+    changed_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_username_changes_user_time
+    ON username_changes(user_id, changed_at);
 
   -- 一次性迁移的标记位
   CREATE TABLE IF NOT EXISTS meta (

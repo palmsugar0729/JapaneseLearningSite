@@ -18,6 +18,16 @@ export const PASSWORD_MIN = 8
 export const PASSWORD_MIN_CATEGORIES = 3
 
 /**
+ * 改名频率限制：滚动窗口内最多改几次。
+ *
+ * ⚠️ 这两个常量**不要**镜像到前端 —— 镜像机制（见文件头）存在的理由是「提交前的即时格式
+ * 校验，省一次网络往返」，而配额是**每次改名都会变的服务端状态**，前端硬编码一个 3
+ * 只会在服务端调参时静默漂移。前端只用被拒时服务端返回的文案与日期。
+ */
+export const USERNAME_CHANGE_LIMIT = 3
+export const USERNAME_CHANGE_WINDOW_DAYS = 30
+
+/**
  * 用户名允许的字符：中日文汉字、平假名、片假名、英文字母、数字、下划线、连字符。
  * 不允许空格和标点。
  */
