@@ -27,6 +27,11 @@ const routes = [
     meta: { requiresAuth: true },
   },
   {
+    path: '/exercise/wrong',
+    component: () => import('../views/WrongBook.vue'),
+    meta: { requiresAuth: true },
+  },
+  {
     path: '/user',
     component: () => import('../views/UserCenter.vue'),
     meta: { requiresAuth: true },

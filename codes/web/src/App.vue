@@ -264,6 +264,28 @@ $footer-text: #f2f6f3;
 
 // 窄屏转上下结构，备案号在上、政策链接在下
 @media (max-width: 640px) {
+  // 导航栏在 390px 下会横向溢出：收紧间距，并隐藏重复的用户名（用户中心页里有）
+  .nav-inner {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .nav-links {
+    gap: 10px;
+  }
+
+  .nav-right {
+    gap: 6px;
+  }
+
+  .nav-username {
+    display: none;
+  }
+
+  .nav-btn {
+    padding: 4px 10px;
+  }
+
   .footer-inner {
     flex-direction: column;
     align-items: center;

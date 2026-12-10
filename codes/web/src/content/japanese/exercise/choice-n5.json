@@ -1,0 +1,482 @@
+[
+  {
+    "id": "ex-n5-001",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "まいあさ、6じ（　）おきます。",
+    "options": [
+      "に",
+      "で",
+      "を",
+      "が"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-002",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "こうえん（　）あそびました。",
+    "options": [
+      "を",
+      "に",
+      "で",
+      "へ"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-003",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "あした とうきょう（　）いきます。",
+    "options": [
+      "で",
+      "へ",
+      "を",
+      "から"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-004",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "まいにち にほんご（　）べんきょうします。",
+    "options": [
+      "に",
+      "で",
+      "が",
+      "を"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-005",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "きのう、ともだち（　）あいました。",
+    "options": [
+      "と",
+      "を",
+      "に",
+      "で"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-006",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "あしたテストがある（　）、きょう べんきょうします。",
+    "options": [
+      "ので",
+      "から",
+      "が",
+      "のに"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-007",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "ここで しゃしんを （　）ください。",
+    "options": [
+      "とって",
+      "とる",
+      "とります",
+      "とら"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-008",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "ここで しゃしんを （　）ないでください。",
+    "options": [
+      "とっ",
+      "とり",
+      "とる",
+      "とら"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-009",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "わたしは にほんへ （　）です。",
+    "options": [
+      "いきます",
+      "いった",
+      "いきたい",
+      "いって"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-010",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "いっしょに えいがを （　）。",
+    "options": [
+      "みましょう",
+      "みますか",
+      "みました",
+      "みません"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-011",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "きのうは （　）。",
+    "options": [
+      "あついでした",
+      "あつかったです",
+      "あつかったでした",
+      "あついかったです"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-012",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この りょうりは （　）ですか。",
+    "options": [
+      "いくつ",
+      "なんまい",
+      "なんぼん",
+      "いくら"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-013",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "りんごを （　）ください。",
+    "options": [
+      "ふたつ",
+      "にまい",
+      "にほん",
+      "にさつ"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-014",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "きれい（　）へやですね。",
+    "options": [
+      "の",
+      "い",
+      "な",
+      "に"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-015",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "わたしは あたらしいスマホ（　）ほしいです。",
+    "options": [
+      "を",
+      "が",
+      "に",
+      "は"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-016",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "はし（　）ごはんを たべます。",
+    "options": [
+      "を",
+      "に",
+      "で",
+      "が"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-017",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "まいにち 8じ（　）おきます。",
+    "options": [
+      "に",
+      "で",
+      "を",
+      "が"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-018",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "いぬ（　）います。",
+    "options": [
+      "を",
+      "に",
+      "で",
+      "が"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-019",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "みず（　）のみます。",
+    "options": [
+      "で",
+      "を",
+      "に",
+      "が"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-020",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "ここで ちょっと まっ（　）ください。",
+    "options": [
+      "て",
+      "た",
+      "ない",
+      "ます"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-021",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "ここで たばこを すわ（　）で ください。",
+    "options": [
+      "て",
+      "た",
+      "ない",
+      "ます"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-022",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "にもつを （　）ましょうか。",
+    "options": [
+      "もつ",
+      "もち",
+      "もって",
+      "もた"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-023",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "わたしは すしを （　）たいです。",
+    "options": [
+      "たべる",
+      "たべた",
+      "たべて",
+      "たべ"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-024",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この かみは 3（　）あります。",
+    "options": [
+      "ひき",
+      "だい",
+      "まい",
+      "ほん"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-025",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "きのう ともだちに （　）。",
+    "options": [
+      "あいました",
+      "あいます",
+      "あって",
+      "あわない"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-026",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "わたしの （　）は にほんごの せんせいです。",
+    "options": [
+      "かぞく",
+      "ともだち",
+      "しゅみ",
+      "しごと"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-027",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "わたしは あさごはんに パンと （　）を たべます。",
+    "options": [
+      "みず",
+      "たまご",
+      "おちゃ",
+      "ぎゅうにゅう"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-028",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "きょうは てんきが いいです。そらが （　）です。",
+    "options": [
+      "しろい",
+      "くろい",
+      "あおい",
+      "あかい"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-029",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この りょうりは とても （　）です。",
+    "options": [
+      "たかい",
+      "おいしい",
+      "ひろい",
+      "みじかい"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n5-030",
+    "type": "choice",
+    "level": "N5",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "わたしは まいあさ 8じに （　）ます。",
+    "options": [
+      "ね",
+      "たべ",
+      "のみ",
+      "おき"
+    ],
+    "answer": 3,
+    "explanation": ""
+  }
+]

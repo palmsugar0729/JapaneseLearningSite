@@ -1,0 +1,962 @@
+[
+  {
+    "id": "ex-n3-001",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼はもうすぐ来る（　）です。",
+    "options": [
+      "はず",
+      "べき",
+      "つもり",
+      "ところ"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-002",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "毎日5時間も勉強しているから、成績がいい（　）ですね。",
+    "options": [
+      "はず",
+      "べき",
+      "わけ",
+      "ところ"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-003",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "これからは遅刻しない（　）。",
+    "options": [
+      "ことにする",
+      "ようにする",
+      "ものにする",
+      "ところにする"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-004",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "今、ちょうど家を出る（　）です。",
+    "options": [
+      "ばかり",
+      "はず",
+      "わけ",
+      "ところ"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-005",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この本は昨日買った（　）で、まだ読んでいません。",
+    "options": [
+      "ばかり",
+      "ところ",
+      "はず",
+      "わけ"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-006",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "先生はもうお（　）になりましたか。",
+    "options": [
+      "帰る",
+      "帰り",
+      "帰って",
+      "帰ら"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-007",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "私が荷物を（　）します。",
+    "options": [
+      "持たれ",
+      "お持ちになり",
+      "お持ち",
+      "持って"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-008",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "最近、物価が上がる（　）だ。",
+    "options": [
+      "ばかり",
+      "ところ",
+      "はず",
+      "わけ"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-009",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "もっと早く寝る（　）ですよ。",
+    "options": [
+      "はず",
+      "わけ",
+      "こと",
+      "べき"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-010",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "来年、日本に留学する（　）。",
+    "options": [
+      "ようにした",
+      "ことにした",
+      "ものにした",
+      "ところにした"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-011",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "日本語が少しずつ話せる（　）。",
+    "options": [
+      "ことになった",
+      "ものになった",
+      "ようになった",
+      "ところになった"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-012",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この店の料理は（　）おいしいですよ。",
+    "options": [
+      "さっぱり",
+      "すっきり",
+      "どんどん",
+      "なかなか"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-013",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "すみません、前の人が（　）ので、見えません。",
+    "options": [
+      "かくれて",
+      "さえぎって",
+      "かぶって",
+      "かこんで"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-014",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "いくら（　）、彼は全然聞いてくれない。",
+    "options": [
+      "注意しても",
+      "注意して",
+      "注意すれば",
+      "注意するなら"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-015",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この魚は生で（　）か。",
+    "options": [
+      "食べる",
+      "食べれる",
+      "食べられる",
+      "食べさせる"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-016",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "日本に来た（　）、日本語をしっかり勉強したい。",
+    "options": [
+      "として",
+      "からには",
+      "にとって",
+      "について"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-017",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "出かけようとした（　）、雨が降り出した。",
+    "options": [
+      "ところに",
+      "ばかりに",
+      "ように",
+      "つもりで"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-018",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "年を取る（　）、体力が落ちてきた。",
+    "options": [
+      "について",
+      "によって",
+      "にとって",
+      "につれて"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-019",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "まさか彼が優勝する（　）。",
+    "options": [
+      "ことになった",
+      "ようにした",
+      "とは思わなかった",
+      "はずだった"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-020",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この本は（　）読む（　）面白くなります。",
+    "options": [
+      "読めば／ほど",
+      "読むと／ほど",
+      "読んだら／ぐらい",
+      "読んで／まで"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-021",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "先生のご自宅に（　）。",
+    "options": [
+      "いらっしゃいました",
+      "お越しになりました",
+      "参られました",
+      "お伺いしました"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-022",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この教室では飲食してはいけない（　）。",
+    "options": [
+      "ようにしている",
+      "ことになっている",
+      "ものになっている",
+      "ところになっている"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-023",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "若い（　）いろいろな国を旅行したい。",
+    "options": [
+      "あとに",
+      "まえに",
+      "うちに",
+      "なかに"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-024",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "あの先生は学生（　）とても厳しい。",
+    "options": [
+      "に対して",
+      "について",
+      "にとって",
+      "によって"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-025",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "テストの前はいつも（　）する。",
+    "options": [
+      "わくわく",
+      "どきどき",
+      "いらいら",
+      "ぼうっと"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-026",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "寝坊した（　）、試験に遅刻した。",
+    "options": [
+      "おかげで",
+      "ために",
+      "せいで",
+      "くせに"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-027",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は何も知らない（　）、偉そうなことを言う。",
+    "options": [
+      "せいで",
+      "おかげで",
+      "ために",
+      "くせに"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-028",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "（　）謝っても、彼女は許してくれなかった。",
+    "options": [
+      "何度も",
+      "何回",
+      "なんにん",
+      "いくつ"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-029",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "窓を（　）寝てしまった。",
+    "options": [
+      "開いたまま",
+      "開けるまま",
+      "開けたまま",
+      "開けっぱなし"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-030",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この荷物を明日までに（　）ください。",
+    "options": [
+      "届けて",
+      "届いて",
+      "送り届けて",
+      "受け取って"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-031",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "薬を飲んだ（　）、熱が下がった。",
+    "options": [
+      "せいで",
+      "くせに",
+      "おかげで",
+      "ために"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-032",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "あなたのことを（　）、厳しく言うのです。",
+    "options": [
+      "思うからこそ",
+      "思っても",
+      "思うのに",
+      "思うために"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-033",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この映画は面白い（　）、感動的だ。",
+    "options": [
+      "といえば",
+      "というより",
+      "といったら",
+      "というと"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-034",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "説明書（　）、機械を組み立てた。",
+    "options": [
+      "のように",
+      "のために",
+      "について",
+      "のとおりに"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-035",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "靴を（　）家に上がってしまった。",
+    "options": [
+      "履くまま",
+      "履いたまま",
+      "履いてまま",
+      "履きまま"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-036",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "お客様が（　）。",
+    "options": [
+      "参りました",
+      "お伺いしました",
+      "いらっしゃいました",
+      "拝見しました"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-037",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は勉強ができる（　）、スポーツも得意だ。",
+    "options": [
+      "ばかりでなく",
+      "ところでなく",
+      "だけあって",
+      "ものだから"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-038",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "今にも雨が（　）。",
+    "options": [
+      "降るそうだ",
+      "降ったそうだ",
+      "降るようだ",
+      "降りそうだ"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-039",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は本当に男（　）人だ。",
+    "options": [
+      "みたい",
+      "らしい",
+      "ような",
+      "そうな"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-040",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "電車が（　）来ない。",
+    "options": [
+      "だいたい",
+      "ほとんど",
+      "なかなか",
+      "かなり"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-041",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "健康のために、お酒を（　）。",
+    "options": [
+      "やめることにした",
+      "やめるようになった",
+      "やめられることにした",
+      "やめられなくなった"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-042",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "毎日練習したので、泳げる（　）。",
+    "options": [
+      "ことになった",
+      "ようになった",
+      "ものになった",
+      "ところになった"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-043",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "友達に宿題を（　）。",
+    "options": [
+      "手伝ってくれた",
+      "手伝ってあげた",
+      "手伝ってもらった",
+      "手伝われた"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-044",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "学生は勉強する（　）だ。",
+    "options": [
+      "こと",
+      "ところ",
+      "わけ",
+      "もの"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-045",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この料理は冷めると（　）。",
+    "options": [
+      "おいしくなくなる",
+      "おいしくなる",
+      "おいしくする",
+      "おいしさになる"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-046",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "財布を家に忘れて（　）ました。",
+    "options": [
+      "しまい",
+      "おき",
+      "あり",
+      "み"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-047",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この仕事は私（　）やらせてください。",
+    "options": [
+      "が",
+      "は",
+      "を",
+      "に"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-048",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "電車が遅れたので、会議に（　）。",
+    "options": [
+      "間に合わなかった",
+      "間に合った",
+      "遅刻しなかった",
+      "参加した"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-049",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼はスポーツが得意な（　）、勉強もよくできる。",
+    "options": [
+      "ばかりに",
+      "あまり",
+      "うえに",
+      "うちに"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-050",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この料理は（　）すぎて、食べられません。",
+    "options": [
+      "辛く",
+      "辛",
+      "辛い",
+      "辛さ"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-051",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼はいつも（　）ばかり言っている。",
+    "options": [
+      "冗談",
+      "真面目",
+      "本気",
+      "文句"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-052",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "先生はいつも私たちに優しくして（　）。",
+    "options": [
+      "くださいます",
+      "いただきます",
+      "さしあげます",
+      "やります"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-053",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "あの店は値段が高い（　）、料理はあまりおいしくない。",
+    "options": [
+      "ために",
+      "かわりに",
+      "わりに",
+      "くせに"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-054",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "日本語を勉強（　）ほど、難しさがわかってくる。",
+    "options": [
+      "したら",
+      "すれば",
+      "するなら",
+      "しては"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-055",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "会議の（　）をノートにメモした。",
+    "options": [
+      "内容",
+      "中身",
+      "具合",
+      "都合"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-056",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "昨日の夜、暑くてなかなか（　）。",
+    "options": [
+      "寝た",
+      "寝ようとした",
+      "寝ていた",
+      "寝られなかった"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-057",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この問題は簡単（　）で、すぐ解けました。",
+    "options": [
+      "よう",
+      "みたい",
+      "そう",
+      "らしい"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-058",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "ここでタバコを吸っては（　）。",
+    "options": [
+      "いけます",
+      "いけません",
+      "いいです",
+      "かまいません"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-059",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は毎日コツコツと貯金を（　）。",
+    "options": [
+      "はらっている",
+      "あつめている",
+      "ためている",
+      "ふやしている"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n3-060",
+    "type": "choice",
+    "level": "N3",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は（　）人で、誰とでもすぐ友達になれる。",
+    "options": [
+      "慎重な",
+      "真面目な",
+      "親切な",
+      "社交的な"
+    ],
+    "answer": 3,
+    "explanation": ""
+  }
+]

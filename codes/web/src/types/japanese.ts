@@ -7,6 +7,9 @@
 /** JLPT 级别 */
 export type JLPTLevel = 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 
+/** 考试体系（v3.0 规划：专项练习默认 jlpt，EJU 后续接入） */
+export type ExamType = 'jlpt' | 'eju'
+
 /** 学习来源 */
 export type WordSource = 'jlpt' | 'textbook'
 
@@ -99,6 +102,35 @@ export interface Exercise {
   answer: number | string[]
   /** 解析 */
   explanation: string
+  // ↓ v3.0 规划字段，v2.7 起写入；现有题目可省略
+  /** 考试体系，默认 jlpt */
+  examType?: ExamType
+  /** 所属套卷；专项练习为空 */
+  paperId?: string
+  /** 题型细分，如 漢字読み / 文脈規定 / 読解 */
+  category?: string
+}
+
+/**
+ * 套卷（v3.0 规划，当前未实现）
+ *
+ * 付费套卷的题目由后端按权益下发，**不要**把套卷题目打进前端 bundle。
+ */
+export interface Paper {
+  /** 如 "jlpt-n2-2023-07-lang" */
+  id: string
+  examType: ExamType
+  /** 展示名，如 "N2 2023年7月 言語知識・読解" */
+  title: string
+  /** JLPT 用；EJU 为空 */
+  level?: JLPTLevel
+  year?: number
+  /** 言語知識 / 読解 / 聴解 … */
+  section?: string
+  /** 固定顺序，不可随机 */
+  questionIds: string[]
+  /** 免费样卷 / 付费套卷 */
+  access: 'free' | 'paid'
 }
 
 /** 练习记录 */

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "ex-n4-001",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この漢字は難しくて、（　）。",
+    "options": [
+      "読まれません",
+      "読めません",
+      "読ませません",
+      "読みません"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-002",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "先生に（　）、とても嬉しかったです。",
+    "options": [
+      "褒められて",
+      "褒めて",
+      "褒めさせて",
+      "褒めたくて"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-003",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "母は子供に部屋を（　）。",
+    "options": [
+      "掃除した",
+      "掃除された",
+      "掃除させた",
+      "掃除できた"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-004",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "明日天気が（　）、ハイキングに行きましょう。",
+    "options": [
+      "いいと",
+      "いければ",
+      "いいなら",
+      "よかったら"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-005",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "もっと早く（　）、間に合ったのに。",
+    "options": [
+      "起きれば",
+      "起きるなら",
+      "起きても",
+      "起きると"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-006",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "このケーキは（　）ですね。",
+    "options": [
+      "おいしいそう",
+      "おいしいよう",
+      "おいしそう",
+      "おいしみたい"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-007",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "あの人は日本人の（　）ですね。",
+    "options": [
+      "らしい",
+      "よう",
+      "そう",
+      "みたい"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-008",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "電車に傘を（　）。",
+    "options": [
+      "忘れておきました",
+      "忘れてありました",
+      "忘れてみました",
+      "忘れてしまいました"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-009",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "来週の旅行のために、ホテルを予約して（　）。",
+    "options": [
+      "しまった",
+      "あった",
+      "おいた",
+      "みた"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-010",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "メモが机の上に（　）。",
+    "options": [
+      "置いてある",
+      "置いておく",
+      "置いてしまう",
+      "置いてみる"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-011",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "友達が私にプレゼントを（　）。",
+    "options": [
+      "あげた",
+      "くれた",
+      "もらった",
+      "やった"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-012",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は今日来ない（　）。",
+    "options": [
+      "なければなりません",
+      "てはいけません",
+      "ほうがいいです",
+      "かもしれません"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-013",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "部長はもうお（　）になりました。",
+    "options": [
+      "帰る",
+      "帰って",
+      "帰り",
+      "帰ら"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-014",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この薬は一日に三回（　）なければなりません。",
+    "options": [
+      "飲む",
+      "飲ま",
+      "飲んで",
+      "飲んだ"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n4-015",
+    "type": "choice",
+    "level": "N4",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この問題は（　）簡単です。",
+    "options": [
+      "かなり",
+      "たぶん",
+      "きっと",
+      "ぜひ"
+    ],
+    "answer": 0,
+    "explanation": ""
+  }
+]

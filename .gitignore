@@ -7,6 +7,10 @@ Thumbs.db
 docs/小程序APPID.txt
 ~$*
 
+# Python 缓存（codes/*.py 导入脚本）
+__pycache__/
+*.pyc
+
 # 参考图存档：教材拍照留档，单目录就 300MB+，只本地留存，不进仓库
 assets/reference/
 

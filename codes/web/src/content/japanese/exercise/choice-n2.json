@@ -1,0 +1,962 @@
+[
+  {
+    "id": "ex-n2-001",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼の様子からすると、かなり疲れている（　）。",
+    "options": [
+      "に違いない",
+      "わけがない",
+      "ものがある",
+      "にたえない"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-002",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "人手が足りず、残業（　）を得なかった。",
+    "options": [
+      "する",
+      "せざる",
+      "し得る",
+      "しないでは"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-003",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼がそんな嘘をつく（　）がない。",
+    "options": [
+      "もの",
+      "こと",
+      "ところ",
+      "わけ"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-004",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この店は、曜日（　）営業時間が異なる。",
+    "options": [
+      "に沿って",
+      "に比べて",
+      "によって",
+      "に応じて"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-005",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼女は歌が上手な（　）でなく、ピアノも弾ける。",
+    "options": [
+      "のみ",
+      "だけ",
+      "ばかり",
+      "ほど"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-006",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この問題は、専門家（　）難しいらしい。",
+    "options": [
+      "こそ",
+      "だけ",
+      "しか",
+      "でさえ"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-007",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は若い（　）、なかなかしっかりしている。",
+    "options": [
+      "くせに",
+      "ために",
+      "わりに",
+      "おかげで"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-008",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼女は泣き（　）、話を続けた。",
+    "options": [
+      "ながら",
+      "ながらも",
+      "つつも",
+      "がてら"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-009",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼はとても（　）人で、困っている人を見ると放っておけない。",
+    "options": [
+      "冷淡な",
+      "気の毒な",
+      "無関心な",
+      "親切な"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-010",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この計画は、実現（　）難しい。",
+    "options": [
+      "を",
+      "が",
+      "に",
+      "で"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-011",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "面接の結果は、来週の初めに（　）。",
+    "options": [
+      "連絡します",
+      "相談されます",
+      "通知されます",
+      "申し込みます"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-012",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼の努力には、頭が下がる（　）。",
+    "options": [
+      "ところだ",
+      "思いだ",
+      "までだ",
+      "ばかりだ"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-013",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この薬は、医者の指示（　）使ってください。",
+    "options": [
+      "に基づいて",
+      "にかけて",
+      "に先立って",
+      "に反して"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-014",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は毎日コツコツと努力を（　）ている。",
+    "options": [
+      "積んで",
+      "増やして",
+      "重ねて",
+      "高めて"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-015",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この二つの意見は、（　）対立している。",
+    "options": [
+      "まったく",
+      "たいへん",
+      "じつに",
+      "ほぼ"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-016",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "学生時代はよく徹夜して勉強した（　）。",
+    "options": [
+      "ものだ",
+      "ことだ",
+      "ところだ",
+      "はずだ"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-017",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この日を何年待った（　）。",
+    "options": [
+      "ものか",
+      "ことか",
+      "ことだ",
+      "ものだ"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-018",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼の成功は、努力の結果（　）。",
+    "options": [
+      "に違いない",
+      "にすぎない",
+      "に限らない",
+      "にほかならない"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-019",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この試合は、年齢（　）参加できます。",
+    "options": [
+      "を限らず",
+      "を除いて",
+      "を問わず",
+      "をめぐって"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-020",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "そんな運転をしていると、事故を（　）。",
+    "options": [
+      "起こしかねない",
+      "起こしかねる",
+      "起こしがたい",
+      "起こしがちだ"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-021",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "保険には入っておく（　）。",
+    "options": [
+      "に限ったことはない",
+      "にすぎない",
+      "に越したことはない",
+      "に違いない"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-022",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "会議は（　）に進み、予定より早く終わった。",
+    "options": [
+      "曖昧",
+      "円滑",
+      "慎重",
+      "深刻"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-023",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "経済の発展（　）、環境問題も深刻になった。",
+    "options": [
+      "に反して",
+      "に先立って",
+      "にかけて",
+      "に伴って"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-024",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "新しい空港の建設（　）、住民の意見が分かれている。",
+    "options": [
+      "を通して",
+      "に応じて",
+      "をめぐって",
+      "に沿って"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-025",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼はどんな時でも（　）を失わない。",
+    "options": [
+      "冷静",
+      "慎重",
+      "深刻",
+      "曖昧"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-026",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "疲れたときは、寝る（　）。",
+    "options": [
+      "にすぎない",
+      "に違いない",
+      "にかぎらない",
+      "に限る"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-027",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "明日は試験なので、遊んでいる（　）。",
+    "options": [
+      "はずがない",
+      "わけにはいかない",
+      "ことになっている",
+      "にほかならない"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-028",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼の発言は（　）で、何を言いたいのかよくわからない。",
+    "options": [
+      "曖昧",
+      "明確",
+      "円滑",
+      "慎重"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-029",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "新しい制度を導入して、業務の（　）を図る。",
+    "options": [
+      "深刻化",
+      "曖昧化",
+      "効率化",
+      "複雑化"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-030",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この本は読む（　）面白くなる。",
+    "options": [
+      "くらい",
+      "ばかり",
+      "だけ",
+      "ほど"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-031",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "収入（　）生活費を決める。",
+    "options": [
+      "に反して",
+      "をこめて",
+      "に応じて",
+      "にわたって"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-032",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は30年間（　）、この会社で働いてきた。",
+    "options": [
+      "に応じて",
+      "に反して",
+      "を中心に",
+      "にわたって"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-033",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "インターネット（　）、世界中の情報を手に入れることができる。",
+    "options": [
+      "を通じて",
+      "を中心に",
+      "に反して",
+      "に応じて"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-034",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "期待（　）、結果はよくなかった。",
+    "options": [
+      "に応じて",
+      "に反して",
+      "を通じて",
+      "を中心に"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-035",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "留学を（　）、日本語の勉強を始めた。",
+    "options": [
+      "中心に",
+      "応じて",
+      "わたって",
+      "きっかけに"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-036",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "数学（　）、彼の右に出る者はいない。",
+    "options": [
+      "にかけては",
+      "にわたっては",
+      "を通じては",
+      "に応じては"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-037",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼の話は、単なる噂（　）。",
+    "options": [
+      "にほかならない",
+      "に違いない",
+      "にすぎない",
+      "にかぎらない"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-038",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "実際に見てみない（　）、本当かどうかわからない。",
+    "options": [
+      "ものには",
+      "ことには",
+      "ところには",
+      "ことでは"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-039",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "今さら言った（　）、何も変わらない。",
+    "options": [
+      "ところで",
+      "もので",
+      "ばかりで",
+      "だけで"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-040",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼の日本語は、上達し（　）。",
+    "options": [
+      "がちだ",
+      "っぽい",
+      "かねる",
+      "つつある"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-041",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "専門家は、今年の景気について慎重な（　）を示した。",
+    "options": [
+      "貢献",
+      "予測",
+      "妥協",
+      "執着"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-042",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼の意見は（　）だと思うが、もう少し検討したい。",
+    "options": [
+      "執着",
+      "妥協",
+      "妥当",
+      "貢献"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-043",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼はこの分野の発展に大きく（　）した。",
+    "options": [
+      "予測",
+      "妥協",
+      "執着",
+      "貢献"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-044",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "交渉の結果、両者は（　）することにした。",
+    "options": [
+      "妥協",
+      "執着",
+      "貢献",
+      "予測"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-045",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は昔のことにいつまでも（　）している。",
+    "options": [
+      "妥協",
+      "貢献",
+      "執着",
+      "予測"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-046",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "やれる（　）、やってみたい。",
+    "options": [
+      "ことなら",
+      "ものなら",
+      "ところなら",
+      "のなら"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-047",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "この店は若者（　）、年配の人にも人気がある。",
+    "options": [
+      "に限らず",
+      "に限って",
+      "に限る",
+      "にかぎり"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-048",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "このままでは、事故が起こる（　）がある。",
+    "options": [
+      "きらい",
+      "つもり",
+      "おそれ",
+      "かぎり"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-049",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "感謝の気持ちを（　）、手紙を書いた。",
+    "options": [
+      "含めて",
+      "通して",
+      "応じて",
+      "こめて"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-050",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "出発（　）、簡単な打ち合わせを行った。",
+    "options": [
+      "にかけて",
+      "に先立って",
+      "にかわって",
+      "に応じて"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-051",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "部長（　）、私がご挨拶を申し上げます。",
+    "options": [
+      "に応じて",
+      "に先立って",
+      "にかけて",
+      "にかわって"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-052",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼の話は、にわかには信じ（　）。",
+    "options": [
+      "がたい",
+      "にくい",
+      "づらい",
+      "やすい"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-053",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は最近、日本語を勉強し（　）ある。",
+    "options": [
+      "ながら",
+      "がてら",
+      "つつ",
+      "きり"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-054",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "こういう時に（　）、彼はいない。",
+    "options": [
+      "に限り",
+      "に限る",
+      "にかぎらない",
+      "に限って"
+    ],
+    "answer": 3,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-055",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "彼は十年も日本に住んでいるから、日本語が上手な（　）。",
+    "options": [
+      "ことだ",
+      "わけだ",
+      "ものだ",
+      "ところだ"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-056",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "最近仕事が忙しくて、心の（　）がない。",
+    "options": [
+      "徹底",
+      "削減",
+      "余裕",
+      "維持"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-057",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "このアパートは家賃も（　）で、駅からも近い。",
+    "options": [
+      "手頃",
+      "微妙",
+      "徹底",
+      "余裕"
+    ],
+    "answer": 0,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-058",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "会社は安全対策を（　）に行う方針だ。",
+    "options": [
+      "削減",
+      "徹底",
+      "維持",
+      "余裕"
+    ],
+    "answer": 1,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-059",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "政府は来年度の予算を（　）する方針だ。",
+    "options": [
+      "維持",
+      "徹底",
+      "削減",
+      "手頃"
+    ],
+    "answer": 2,
+    "explanation": ""
+  },
+  {
+    "id": "ex-n2-060",
+    "type": "choice",
+    "level": "N2",
+    "examType": "jlpt",
+    "category": "词汇语法选择",
+    "question": "健康を（　）するために、毎日運動している。",
+    "options": [
+      "維持",
+      "削減",
+      "徹底",
+      "余裕"
+    ],
+    "answer": 0,
+    "explanation": ""
+  }
+]

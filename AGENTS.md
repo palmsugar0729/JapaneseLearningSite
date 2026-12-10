@@ -97,7 +97,7 @@ JapaneseLearning/
 - **教科书 JSON 不要手写**，用 `codes/import_textbook_excel.py` 从 Excel 导入（格式见 `DATA_TEMPLATE.md` 1.5 节）。手写容易漏字段、词性忘了剥方括号
 - ⚠️ **教科书没有单元标题数据**。早先代码里硬编码过 16 条课次标题，核对后发现只有前 6 课与本课生词吻合、第 7~16 课零重合，判定为凭空生成，已删除。**不要再往代码里塞标题**，要用只能从书上抄
 - ⚠️ **改教科书单词 ID 或内容会让旧学习进度错位**。进度按 `word_id` 存（服务端 `srs_progress` 表 / 前端 localStorage），ID 复用但词换了 = 「已学过」标记跑到别的词上。v2.6.1 换代时是用 `server/src/db.ts` 里的一次性迁移 + `meta` 表标记清的，见该文件注释
-- 练习 ID 格式：`ex-{序号}`
+- 练习 ID 格式：demo 为 `ex-{序号}`；批量导入的专项题为 `ex-{level}-{序号}`（如 `ex-n5-001`）。**改 ID 会让错题本错位**，同词库道理
 - 词性写法：不带方括号（`名`、`名・他動3`）—— 来源 Excel 带 `[]`，入库时要剥掉，与 JLPT 词库保持一致
 - 日文特殊字符注意全角/半角区分
 
@@ -209,6 +209,18 @@ JapaneseLearning/
 - [x] 服务器部署上线 + ICP 备案 + SSL（`jplearning.palmsugar.cn`）
 - [x] 公安联网备案（沪公网安备31011302009700号）
 
+### v2.7（✅ 2026-12-10 已实现，待部署）
+> 详见 [docs/2026-12-10-v3.0-todo-list.md](docs/2026-12-10-v3.0-todo-list.md)
+
+- [x] 165 道 AI 生成选择题导入（`codes/import_exercise_md.py` → `choice-n{5,4,3,2}.json`）
+- [x] 答题卡（未答 / 答对 / 答错三态 + 点击跳题）
+- [x] 结果页全题回顾（全部 / 只看错题）
+- [x] 空解析隐藏（`explanation === ''`）
+- [x] 错题本独立页 `/exercise/wrong`（级别分组 + 单题移除 + 重练全部）
+- [x] 题型空状态提示
+- [x] `ExamType` / `Paper` 类型预留（无数据、无 UI）
+- [ ] **浏览器验收 / 部署**
+
 ### v2.6.1（✅ 2026-09-19 已部署上线，待浏览器验收）
 > 详见 [docs/开发日志.md](docs/开发日志.md) 2026-09-19 条目
 
@@ -234,7 +246,7 @@ JapaneseLearning/
 - [ ] 内容审核机制（违禁词过滤，本期未做 — 已知合规缺口）
 
 ### 待完成
-- [ ] **v3.0 刷题体系（规划中，未开工）**：v2.7 免费专项练习 → v2.8 题库收口 → v2.9 套卷地基 → v3.0 付费上线。主清单见 [docs/2026-12-10-v3.0-todo-list.md](docs/2026-12-10-v3.0-todo-list.md)，需求见 [docs/needs2.md](docs/needs2.md)
+- [ ] **v3.0 刷题体系（v2.7 已实现，待部署；v2.8~v3.0 规划中）**：v2.7 免费专项练习 → v2.8 题库收口 → v2.9 套卷地基 → v3.0 付费上线。主清单见 [docs/2026-12-10-v3.0-todo-list.md](docs/2026-12-10-v3.0-todo-list.md)，需求见 [docs/needs2.md](docs/needs2.md)
 - [ ] 语音播放（TTS）
 - [ ] ⏸ 小程序上线（暂缓：Web 端先给学生试用，反馈后再跟进）
 - [ ] 跨设备同步优化（长期）
@@ -272,7 +284,10 @@ npm run dev          # → http://localhost:3001
 - 两种情况都要确保 `id` 唯一、JSON 格式合法。**改已有词条的内容或 ID 会打乱用户进度**，见 3.4 节
 
 ### 添加新练习
-1. 编辑 `codes/web/src/content/japanese/exercise/exercises.json`
+1. **批量**：把 Markdown 放进 `docs/刷题资料库/`（格式见现有 `【总集·N*】词汇语法选择.md`），跑 `python codes/import_exercise_md.py`。脚本会校验题数 = 答案数、每题 4 选项、题号连续、与现有题去重；输出 `choice-n{5,4,3,2}.json`
+2. **单条**：编辑 `codes/web/src/content/japanese/exercise/exercises.json`
+3. **不要手改 `choice-n*.json`**——重跑脚本会覆盖；改源 Markdown 再导
+4. ⚠️ 改题目 ID 或换题会让错题本错位（错题本按题目 ID 存）
 
 ---
 

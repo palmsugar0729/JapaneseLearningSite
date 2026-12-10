@@ -5,7 +5,7 @@
       <h1 class="title">刷题练习</h1>
 
       <div class="notice-banner">
-        🚧 题库正在建设中，当前仅有少量示例题目。更多题目敬请期待！
+        🚧 题库持续补充中，当前为专项练习模式。更多题目敬请期待！
       </div>
 
       <div class="setup-card">
@@ -57,6 +57,10 @@
           题库中有 <strong>{{ availableCount }}</strong> 道符合条件的题目
         </div>
 
+        <div v-if="availableCount === 0" class="empty-hint">
+          该级别 / 题型暂无题目，换个组合试试，或等待题库补充。
+        </div>
+
         <button class="btn-primary" :disabled="availableCount === 0" @click="startExercise">
           开始练习
         </button>
@@ -64,8 +68,11 @@
 
       <!-- 错题本入口 -->
       <div v-if="wrongCount > 0" class="wrong-book">
-        <button class="btn-wrong" @click="startWrongExercise">
-          📝 错题重练 ({{ wrongCount }})
+        <button class="btn-wrong" @click="goWrongBook">
+          📝 错题本 ({{ wrongCount }})
+        </button>
+        <button class="btn-secondary" @click="startWrongExercise">
+          重练全部
         </button>
       </div>
     </div>
@@ -84,6 +91,31 @@
           class="progress-fill"
           :style="{ width: `${((currentIndex + 1) / exerciseList.length) * 100}%` }"
         />
+      </div>
+
+      <!-- 答题卡 -->
+      <div class="answer-sheet">
+        <button class="answer-sheet-toggle" @click="answerSheetOpen = !answerSheetOpen">
+          <span>答题卡</span>
+          <span class="answer-sheet-count">已答 {{ answeredCount }} / {{ exerciseList.length }}</span>
+          <span class="answer-sheet-arrow">{{ answerSheetOpen ? '▲' : '▼' }}</span>
+        </button>
+        <div v-if="answerSheetOpen" class="answer-sheet-grid">
+          <button
+            v-for="(ex, i) in exerciseList"
+            :key="ex.id"
+            class="sheet-cell"
+            :class="{
+              current: i === currentIndex,
+              correct: isQuestionCorrect(i),
+              wrong: isQuestionWrong(i),
+              unanswered: !isQuestionSubmitted(i),
+            }"
+            @click="jumpTo(i)"
+          >
+            {{ i + 1 }}
+          </button>
+        </div>
       </div>
 
       <!-- 题目卡片 -->
@@ -138,7 +170,7 @@
         <div v-if="!isCorrect" class="correct-answer">
           正确答案：<strong>{{ correctAnswerText(currentExercise) }}</strong>
         </div>
-        <div class="explanation">
+        <div v-if="currentExercise.explanation" class="explanation">
           <strong>解析：</strong>{{ currentExercise.explanation }}
         </div>
         <button class="btn-primary" @click="nextQuestion">
@@ -166,32 +198,61 @@
         <div class="score-detail">
           {{ correctCount }} / {{ exerciseList.length }} 正确
         </div>
+        <div v-if="unansweredCount > 0" class="score-time">
+          未作答 {{ unansweredCount }} 道
+        </div>
         <div class="score-time">⏱️ 用时 {{ formatTime(elapsedTime) }}</div>
       </div>
 
-      <!-- 错题列表 -->
-      <div v-if="wrongAnswers.length > 0" class="wrong-list">
-        <h3>错题回顾</h3>
-        <div v-for="(item, i) in wrongAnswers" :key="i" class="wrong-item">
-          <div class="wrong-question">{{ i + 1 }}. {{ item.exercise.question }}</div>
-          <div class="wrong-answer">
-            正确答案：{{ correctAnswerText(item.exercise) }}
-            <span v-if="item.selectedText" class="your-answer">
-              ｜ 你的答案：{{ item.selectedText }}
-            </span>
-          </div>
-          <div class="wrong-explanation">{{ item.exercise.explanation }}</div>
-        </div>
+      <div v-if="wrongReviewItems.length === 0 && unansweredCount === 0" class="perfect">
+        🎉 全对！太棒了！
       </div>
 
-      <div v-else class="perfect">🎉 全对！太棒了！</div>
+      <!-- 全题回顾 -->
+      <div class="review-toolbar">
+        <button :class="{ active: reviewFilter === 'all' }" @click="reviewFilter = 'all'">
+          全部 ({{ reviewItems.length }})
+        </button>
+        <button :class="{ active: reviewFilter === 'wrong' }" @click="reviewFilter = 'wrong'">
+          只看错题 ({{ wrongReviewItems.length }})
+        </button>
+      </div>
+
+      <div v-if="visibleReviewItems.length > 0" class="review-list">
+        <div
+          v-for="item in visibleReviewItems"
+          :key="item.exercise.id"
+          class="review-item"
+          :class="{
+            correct: item.submitted && item.correct,
+            wrong: item.submitted && !item.correct,
+            unanswered: !item.submitted,
+          }"
+        >
+          <div class="review-question">
+            <span class="review-index">{{ item.index + 1 }}.</span>
+            <span class="review-status">{{ item.submitted ? (item.correct ? '✅' : '❌') : '—' }}</span>
+            {{ item.exercise.question }}
+          </div>
+          <div class="review-answer">
+            <span v-if="item.submitted" class="your-answer">
+              你的答案：{{ item.selectedText || '（空）' }}｜
+            </span>
+            <span>正确答案：{{ correctAnswerText(item.exercise) }}</span>
+          </div>
+          <div v-if="item.exercise.explanation" class="review-explanation">
+            {{ item.exercise.explanation }}
+          </div>
+        </div>
+      </div>
+      <div v-else class="review-empty">没有符合条件的题目</div>
 
       <div class="result-actions">
         <button class="btn-primary" @click="mode = 'setup'">
           再来一组
         </button>
         <button
-          v-if="wrongAnswers.length > 0"
+          v-if="wrongReviewItems.length > 0"
           class="btn-secondary"
           @click="startWrongExercise"
         >
@@ -204,6 +265,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import type { Exercise, JLPTLevel, ExerciseType } from '../types/japanese'
 import {
   getExercisesByLevelAndType,
@@ -216,12 +278,23 @@ import {
   getWrongList,
   getWrongCount,
   saveSession,
+  initExercise,
 } from '../composables/useExerciseProgress'
 
 // ========== 状态 ==========
 
 type QuizMode = 'setup' | 'quiz' | 'result'
 
+/** 单题作答状态，用于答题卡跳题与结果页全题回顾 */
+interface QuestionState {
+  selected: number | null
+  input: string
+  submitted: boolean
+  correct: boolean
+}
+
+const route = useRoute()
+const router = useRouter()
 const mode = ref<QuizMode>('setup')
 
 const settings = ref({
@@ -239,9 +312,9 @@ const userInput = ref('')
 const inputRef = ref<HTMLInputElement | null>(null)
 const showAnswer = ref(false)
 const correctCount = ref(0)
-const wrongAnswers = ref<
-  { exercise: Exercise; selected: number | string; selectedText: string }[]
->([])
+const questionStates = ref<QuestionState[]>([])
+const answerSheetOpen = ref(false)
+const reviewFilter = ref<'all' | 'wrong'>('all')
 const startTime = ref(0)
 const elapsedTime = ref(0)
 let timerInterval: ReturnType<typeof setInterval> | null = null
@@ -325,7 +398,88 @@ const accuracy = computed(() => {
 
 const wrongCount = computed(() => getWrongCount())
 
+const answeredCount = computed(
+  () => questionStates.value.filter((s) => s.submitted).length
+)
+
+const unansweredCount = computed(
+  () => exerciseList.value.length - answeredCount.value
+)
+
+interface ReviewItem {
+  index: number
+  exercise: Exercise
+  submitted: boolean
+  correct: boolean
+  selectedText: string
+}
+
+const reviewItems = computed<ReviewItem[]>(() =>
+  exerciseList.value.map((exercise, index) => {
+    const state = questionStates.value[index]
+    return {
+      index,
+      exercise,
+      submitted: state?.submitted ?? false,
+      correct: state?.correct ?? false,
+      selectedText: state ? selectedTextOf(exercise, state) : '',
+    }
+  })
+)
+
+const wrongReviewItems = computed(() =>
+  reviewItems.value.filter((item) => item.submitted && !item.correct)
+)
+
+const visibleReviewItems = computed(() =>
+  reviewFilter.value === 'all' ? reviewItems.value : wrongReviewItems.value
+)
+
 // ========== 方法 ==========
+
+function blankState(): QuestionState {
+  return { selected: null, input: '', submitted: false, correct: false }
+}
+
+/** 某道题的作答展示文本（选项题取选项文字，输入题取原始输入） */
+function selectedTextOf(exercise: Exercise, state: QuestionState): string {
+  if (isInputExerciseType(exercise.type)) return state.input
+  return exercise.options?.[state.selected ?? -1] ?? ''
+}
+
+function isQuestionSubmitted(index: number): boolean {
+  return questionStates.value[index]?.submitted ?? false
+}
+
+function isQuestionCorrect(index: number): boolean {
+  const state = questionStates.value[index]
+  return !!state?.submitted && state.correct
+}
+
+function isQuestionWrong(index: number): boolean {
+  const state = questionStates.value[index]
+  return !!state?.submitted && !state.correct
+}
+
+/** 把当前题的工作状态写回 questionStates */
+function saveCurrentState(): void {
+  const state = questionStates.value[currentIndex.value]
+  if (!state) return
+  state.selected = selectedAnswer.value
+  state.input = userInput.value
+  state.submitted = showAnswer.value
+  state.correct = showAnswer.value && isCorrect.value
+}
+
+/** 从 questionStates 恢复某题的工作状态 */
+function restoreState(index: number): void {
+  const state = questionStates.value[index]
+  if (!state) return
+  selectedAnswer.value = state.selected
+  userInput.value = state.input
+  showAnswer.value = state.submitted
+  if (!state.submitted) focusInput()
+}
 
 /** 输入题作答时自动聚焦输入框 */
 function focusInput() {
@@ -347,7 +501,9 @@ function beginQuiz(exercises: Exercise[]) {
   userInput.value = ''
   showAnswer.value = false
   correctCount.value = 0
-  wrongAnswers.value = []
+  questionStates.value = exercises.map(() => blankState())
+  answerSheetOpen.value = false
+  reviewFilter.value = 'all'
   startTime.value = Date.now()
   elapsedTime.value = 0
   mode.value = 'quiz'
@@ -398,21 +554,20 @@ function submitAnswer() {
   const exercise = currentExercise.value
   if (!exercise || showAnswer.value || !hasUserAnswer.value) return
 
-  const inputMode = isInputExerciseType(exercise.type)
   const isRight = isCorrect.value
 
   showAnswer.value = true
 
+  const state = questionStates.value[currentIndex.value]
+  if (state) {
+    state.selected = selectedAnswer.value
+    state.input = userInput.value
+    state.submitted = true
+    state.correct = isRight
+  }
+
   if (isRight) {
     correctCount.value++
-  } else {
-    wrongAnswers.value.push({
-      exercise,
-      selected: inputMode ? userInput.value : (selectedAnswer.value as number),
-      selectedText: inputMode
-        ? userInput.value
-        : (exercise.options?.[selectedAnswer.value as number] ?? ''),
-    })
   }
 
   // 记录到错题本（异步保存，不阻塞 UI）
@@ -420,18 +575,27 @@ function submitAnswer() {
 }
 
 function nextQuestion() {
+  saveCurrentState()
+
   if (isLast.value) {
     finishExercise()
   } else {
     currentIndex.value++
-    selectedAnswer.value = null
-    userInput.value = ''
-    showAnswer.value = false
-    focusInput()
+    restoreState(currentIndex.value)
   }
 }
 
+/** 答题卡跳题 */
+function jumpTo(index: number) {
+  if (index < 0 || index >= exerciseList.value.length || index === currentIndex.value) return
+  saveCurrentState()
+  currentIndex.value = index
+  restoreState(index)
+}
+
 function finishExercise() {
+  saveCurrentState()
+
   if (timerInterval) {
     clearInterval(timerInterval)
     timerInterval = null
@@ -450,6 +614,10 @@ function finishExercise() {
   mode.value = 'result'
 }
 
+function goWrongBook() {
+  router.push('/exercise/wrong')
+}
+
 function formatTime(seconds: number): string {
   const m = Math.floor(seconds / 60)
   const s = seconds % 60
@@ -459,7 +627,13 @@ function formatTime(seconds: number): string {
 // ========== 生命周期 ==========
 
 onMounted(() => {
-  // 组件挂载时无特殊操作
+  // 从错题本页「重练全部」跳过来时，自动开始错题重练。
+  // initExercise 同步部分会先读 localStorage，不必等网络返回（本地镜像与错题本双写）。
+  if (route.query.wrong === 'all') {
+    initExercise()
+    startWrongExercise()
+    router.replace({ path: '/exercise' })
+  }
 })
 
 onUnmounted(() => {
@@ -573,8 +747,23 @@ $shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   font-size: 14px;
 }
 
-.wrong-book {
+.empty-hint {
   text-align: center;
+  font-size: 13px;
+  color: #b06a1f;
+  background: rgba(255, 217, 61, 0.15);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.wrong-book {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .btn-wrong {
@@ -682,6 +871,82 @@ $shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   background: linear-gradient(90deg, $primary, $primary-dark);
   border-radius: 999px;
   transition: width 0.3s ease;
+}
+
+// ========== 答题卡 ==========
+
+.answer-sheet {
+  margin-bottom: 16px;
+}
+
+.answer-sheet-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: $bg-glass;
+  cursor: pointer;
+  font-size: 14px;
+  color: $text-main;
+
+  .answer-sheet-count {
+    margin-left: auto;
+    font-size: 13px;
+    opacity: 0.65;
+  }
+
+  .answer-sheet-arrow {
+    font-size: 11px;
+    opacity: 0.5;
+  }
+}
+
+.answer-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.sheet-cell {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+  color: $text-main;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: $primary;
+  }
+
+  &.unanswered {
+    background: rgba(0, 0, 0, 0.04);
+    opacity: 0.7;
+  }
+
+  &.correct {
+    background: rgba(107, 203, 119, 0.2);
+    border-color: #6bcb77;
+  }
+
+  &.wrong {
+    background: rgba(255, 107, 107, 0.2);
+    border-color: #ff6b6b;
+  }
+
+  &.current {
+    box-shadow: 0 0 0 2px $primary;
+    font-weight: bold;
+  }
 }
 
 .question-card {
@@ -891,42 +1156,94 @@ $shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   }
 }
 
-.wrong-list {
-  text-align: left;
-  margin-bottom: 24px;
+.review-toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
 
-  h3 {
-    text-align: center;
-    margin-bottom: 16px;
+  button {
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.55);
+    color: $text-main;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &.active {
+      background: $primary;
+      color: white;
+      border-color: $primary;
+    }
   }
 }
 
-.wrong-item {
+.review-list {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.review-item {
   background: $bg-glass;
   backdrop-filter: blur(10px);
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border-left: 4px solid transparent;
 
-  .wrong-question {
+  &.correct {
+    border-left-color: #6bcb77;
+  }
+
+  &.wrong {
+    border-left-color: #ff6b6b;
+  }
+
+  &.unanswered {
+    border-left-color: #c9c9c9;
+    opacity: 0.75;
+  }
+
+  .review-question {
     font-size: 15px;
     margin-bottom: 8px;
     line-height: 1.5;
   }
 
-  .wrong-answer {
-    color: #6bcb77;
+  .review-index {
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  .review-status {
+    margin-right: 4px;
+  }
+
+  .review-answer {
+    color: $primary-dark;
     font-weight: 500;
     margin-bottom: 4px;
     font-size: 14px;
   }
 
-  .wrong-explanation {
+  .review-explanation {
     font-size: 13px;
     opacity: 0.7;
     line-height: 1.5;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(0, 0, 0, 0.1);
   }
+}
+
+.review-empty {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.6;
+  margin-bottom: 24px;
 }
 
 .perfect {
